@@ -12,9 +12,9 @@ Leaflet + OpenStreetMap을 사용합니다. **API 키가 필요 없습니다.**
 ├── map.html             실제 지도 화면 (Leaflet 지도)
 ├── css/style.css        전체 디자인
 ├── js/config.js         캠퍼스 중심 좌표, 확대 정도, 이동 제한 범위
-├── js/data.js            건물/쓰레기통/아나바다 위치 정보 (여기만 수정하면 됨)
+├── js/data.js            쓰레기통/흡연부스/폐건전지 수거함 위치 정보 (여기만 수정하면 됨)
 ├── js/script.js          지도 동작 스크립트 (건드릴 필요 거의 없음)
-└── assets/icons/          map, info, pin, recycle, anabada 아이콘
+└── assets/icons/          map, info, pin, recycle 아이콘
 ```
 
 ## 내가(팀) 해야 할 일
@@ -42,10 +42,6 @@ Leaflet + OpenStreetMap을 사용합니다. **API 키가 필요 없습니다.**
 - `hasTrashBin: true`인 건물은 지도에 recycle 아이콘이 자동으로 옆에 같이 표시됩니다.
 - 건물명·호관번호·층별정보는 학교 공식 캠퍼스맵 페이지(ulsan.ac.kr → 캠퍼스맵)의
   건물 목록·층별안내 텍스트를 그대로 참고해서 채우면 됩니다.
-
-### 3. 아나바다 등 특수 지점 확인
-`SPECIAL_SPOTS`에 아나바다 행사장이 "도서관 신관~본관 사이"로 미리 넣어져 있습니다.
-좌표 찾기 모드로 정확한 위치를 다시 찍어서 lat/lng 값만 맞게 조정하면 됩니다.
 
 ### 4. (선택) 지도 확대 정도·이동 범위 조정
 `js/config.js`에서:

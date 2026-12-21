@@ -1,7 +1,7 @@
 /* =========================================================
    Green Campus Map - 스타일
    아이콘 팔레트에서 색을 그대로 가져왔습니다.
-   초록(지도/재활용) · 골드(핀) · 틸(아나바다 바구니) · 레드(정보)
+   초록(지도/재활용) · 골드(핀) · 레드(정보)
 ========================================================= */
 
 :root {
@@ -440,3 +440,64 @@ img { max-width: 100%; display: block; }
 }
 
 .hidden { display: none !important; }
+
+/* ---------- 시설물 아이콘 (흡연부스·폐건전지 배지) ---------- */
+
+.map-badge,
+.legend-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--c);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.legend-badge {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  border-width: 2px;
+}
+
+.legend-hint {
+  margin: -6px 0 12px;
+  font-size: 11.5px;
+  color: #6b7a70;
+}
+
+.legend-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.legend-toggle input {
+  margin: 4px 0 0;
+  accent-color: var(--forest);
+}
+
+.legend-count {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(31, 77, 51, 0.1);
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.facility-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--forest);
+}

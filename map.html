@@ -18,29 +18,8 @@
   <div class="map-layout">
     <aside class="legend-panel">
       <h2>아이콘 안내</h2>
-      <ul>
-        <li>
-          <img src="assets/icons/info.png" alt="" />
-          <div>
-            <p class="legend-title">정보</p>
-            <p class="legend-desc">울산대학교 분리수거 및 쓰레기통 위치 상세 정보</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/icons/recycle.png" alt="" />
-          <div>
-            <p class="legend-title">재활용</p>
-            <p class="legend-desc">분리수거 및 쓰레기통 위치</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/icons/anabada.png" alt="" />
-          <div>
-            <p class="legend-title">아나바다</p>
-            <p class="legend-desc">아나바다 행사장 위치</p>
-          </div>
-        </li>
-      </ul>
+      <p class="legend-hint">체크를 끄면 지도에서 숨겨져요</p>
+      <ul id="legendList"></ul>
     </aside>
 
     <div class="map-wrap" id="mapWrap">
@@ -50,29 +29,14 @@
 
   <p class="coord-readout" id="coordReadout"></p>
 
-  <!-- 건물 클릭 시 뜨는 팝업 -->
-  <div id="buildingModal" class="modal hidden">
+  <!-- 시설물 클릭 시 뜨는 팝업 -->
+  <div id="facilityModal" class="modal hidden">
     <div class="modal-card">
       <button class="modal-close" id="modalClose" type="button">닫기</button>
       <p class="modal-number" id="modalNumber"></p>
       <h2 id="modalName"></h2>
-
-      <div id="trashSection" class="trash-section hidden">
-        <button class="info-btn" id="infoBtn" type="button">
-          <img src="assets/icons/info.png" alt="" />
-          쓰레기통 위치 보기
-        </button>
-        <p class="trash-detail hidden" id="trashDetail"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 아나바다 등 특수 지점 클릭 시 뜨는 간단 팝업 -->
-  <div id="spotModal" class="modal hidden">
-    <div class="modal-card">
-      <button class="modal-close" id="spotModalClose" type="button">닫기</button>
-      <h2 id="spotName"></h2>
-      <p id="spotDesc"></p>
+      <p class="facility-type" id="modalType"></p>
+      <p class="trash-detail hidden" id="modalNote"></p>
     </div>
   </div>
 
