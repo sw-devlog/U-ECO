@@ -112,8 +112,20 @@ function openFacilityModal(f) {
   facilityModal.classList.remove("hidden");
 }
 
-document.getElementById("modalClose").addEventListener("click", () => {
+function closeFacilityModal() {
   facilityModal.classList.add("hidden");
+}
+
+document.getElementById("modalClose").addEventListener("click", closeFacilityModal);
+
+// 바깥 어두운 영역을 눌러도 닫힘
+facilityModal.addEventListener("click", (e) => {
+  if (e.target === facilityModal) closeFacilityModal();
+});
+
+// ESC 키로도 닫힘
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeFacilityModal();
 });
 
 // ---------- 좌표 찾기 모드 ----------

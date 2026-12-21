@@ -362,7 +362,7 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  z-index: 20;
+  z-index: 2000; /* Leaflet 지도(400~1000)보다 위에 떠야 함 */
 }
 
 .modal.hidden { display: none; }
