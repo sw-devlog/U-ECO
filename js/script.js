@@ -65,7 +65,7 @@ function renderFacilities() {
     if (!t) return;
     const marker = L.marker([f.lat, f.lng], { icon: makeIcon(f.type) });
     marker.bindTooltip(`${f.number} ${f.name} · ${t.label}`, { direction: "top", offset: [0, -16] });
-    marker.on("click", () => openFacilityModal(f));
+    marker.bindPopup(popupHtml(f), { className: "facility-popup", closeButton: true, autoPanPadding: [40, 40] });
     marker.addTo(layers[f.type]);
   });
 }
@@ -97,36 +97,20 @@ function renderLegend() {
   });
 }
 
-// ---------- 시설물 팝업 ----------
+// ---------- 시설물 말풍선 ----------
+// 마커 바로 위에 작은 말풍선으로 뜹니다. 화면을 막지 않아서
+// 말풍선이 떠 있어도 지도 이동, 확대, 범례 체크박스를 그대로 쓸 수 있습니다.
+// 닫기: 말풍선의 ×, 지도 빈 곳 클릭, 다른 마커 클릭
 
-const facilityModal = document.getElementById("facilityModal");
-
-function openFacilityModal(f) {
+function popupHtml(f) {
   const t = FACILITY_TYPES[f.type];
-  document.getElementById("modalNumber").textContent = f.number;
-  document.getElementById("modalName").textContent = f.name;
-  document.getElementById("modalType").innerHTML = `${iconHtml(f.type, 20)}<span>${t.label}</span>`;
-  const note = document.getElementById("modalNote");
-  note.textContent = f.note ? `비고: ${f.note}` : "";
-  note.classList.toggle("hidden", !f.note);
-  facilityModal.classList.remove("hidden");
+  const note = f.note ? `<p class="popup-note">비고: ${f.note}</p>` : "";
+  return `
+    <p class="popup-number">${f.number}</p>
+    <p class="popup-name">${f.name}</p>
+    <p class="popup-type">${iconHtml(f.type, 18)}<span>${t.label}</span></p>
+    ${note}`;
 }
-
-function closeFacilityModal() {
-  facilityModal.classList.add("hidden");
-}
-
-document.getElementById("modalClose").addEventListener("click", closeFacilityModal);
-
-// 바깥 어두운 영역을 눌러도 닫힘
-facilityModal.addEventListener("click", (e) => {
-  if (e.target === facilityModal) closeFacilityModal();
-});
-
-// ESC 키로도 닫힘
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeFacilityModal();
-});
 
 // ---------- 좌표 찾기 모드 ----------
 
